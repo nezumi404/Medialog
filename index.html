@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0d0f14" />
+  <meta name="theme-color" content="#0f1115" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <title>MediaLog — Трекер прохождений и просмотров</title>
+  <title>MediaLog — Трекер игр, сериалов и аниме</title>
 
-  <!-- Динамический Web App Manifest и иконка через JavaScript для работы в одном файле -->
+  <!-- Динамический PWA Manifest для установки на главный экран Android -->
   <link id="pwa-manifest" rel="manifest" />
 
-  <!-- Подключение шрифта Inter и Tailwind CSS -->
+  <!-- Шрифт Inter и Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,10 +27,10 @@
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
           },
           colors: {
-            bgBase: '#0d0f14',
-            bgCard: '#161a23',
-            bgElevated: '#1e2330',
-            borderSubtle: '#252b38',
+            bgBase: '#0f1115',
+            bgCard: '#181b22',
+            bgElevated: '#212530',
+            borderSubtle: '#2a2f3d',
           }
         }
       }
@@ -38,14 +38,13 @@
   </script>
 
   <style>
-    /* Нативные ощущения Android: плавный скролл, скрытие полос прокрутки для чипов, отключение подсветки тапа */
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
 
     body {
-      background-color: #090a0e;
+      background-color: #090a0d;
       color: #f1f5f9;
       font-family: 'Inter', sans-serif;
       margin: 0;
@@ -61,16 +60,14 @@
       scrollbar-width: none;
     }
 
-    /* Анимация появления нижней шторки (Bottom Sheet) */
     @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.5; }
+      from { transform: translateY(100%); opacity: 0.6; }
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-sheet {
       animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Анимация всплывающих уведомлений (Toast) */
     @keyframes toastIn {
       from { transform: translate(-50%, 16px); opacity: 0; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -82,17 +79,17 @@
 </head>
 <body class="min-h-screen flex justify-center">
 
-  <!-- Основной мобильный контейнер (на десктопе центрируется в рамке 640px) -->
-  <div id="app-shell" class="w-full max-w-[640px] min-h-screen bg-[#0d0f14] sm:border-x sm:border-[#252b38] flex flex-col relative pb-28 shadow-2xl">
+  <!-- Основной контейнер мобильного приложения -->
+  <div id="app-shell" class="w-full max-w-[640px] min-h-screen bg-[#0f1115] sm:border-x sm:border-[#2a2f3d] flex flex-col relative pb-28 shadow-2xl">
 
-    <!-- Верхняя панель приложения (Header) -->
-    <header class="sticky top-0 z-30 bg-[#0d0f14]/90 backdrop-blur-md border-b border-[#252b38] px-4 pt-4 pb-3">
+    <!-- Верхняя закреплённая панель (Header) -->
+    <header class="sticky top-0 z-30 bg-[#0f1115]/95 backdrop-blur-md border-b border-[#2a2f3d] px-4 pt-3.5 pb-3">
       <div class="flex items-center justify-between gap-2">
+        <!-- Логотип и название -->
         <div class="flex items-center gap-2.5">
-          <!-- Иконка приложения -->
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-emerald-500 p-[1.5px] shadow-md">
-            <div class="w-full h-full bg-[#161a23] rounded-[10px] flex items-center justify-center">
-              <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 via-violet-500 to-rose-500 p-[1.5px] shadow-md">
+            <div class="w-full h-full bg-[#181b22] rounded-[10px] flex items-center justify-center">
+              <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
               </svg>
             </div>
@@ -103,64 +100,37 @@
           </div>
         </div>
 
-        <!-- Кнопки действий в шапке -->
+        <!-- Кнопки управления в шапке -->
         <div class="flex items-center gap-1.5">
-          <button id="btn-toggle-search" type="button" aria-label="Поиск"
-            class="p-2.5 rounded-xl bg-[#161a23] border border-[#252b38] text-slate-300 hover:text-white hover:border-slate-600 transition active:scale-95">
+          <button id="btn-toggle-search" type="button" aria-label="Поиск и сортировка"
+            class="p-2.5 rounded-xl bg-[#181b22] border border-[#2a2f3d] text-slate-300 hover:text-white hover:border-slate-500 transition active:scale-95">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
             </svg>
           </button>
 
-          <button id="btn-install-guide" type="button" title="Установить на Android"
-            class="px-2.5 py-2 rounded-xl bg-[#161a23] border border-[#252b38] text-xs font-medium text-emerald-400 hover:bg-[#1e2330] transition active:scale-95 flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          <button id="btn-backup-menu" type="button" title="Экспорт и импорт JSON"
+            class="px-2.5 py-2 rounded-xl bg-[#181b22] border border-[#2a2f3d] text-xs font-medium text-slate-200 hover:bg-[#212530] transition active:scale-95 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
-            <span class="hidden xs:inline sm:inline">На экран</span>
+            <span>JSON</span>
           </button>
 
-          <button id="btn-backup-menu" type="button" aria-label="Бэкап и настройки"
-            class="p-2.5 rounded-xl bg-[#161a23] border border-[#252b38] text-slate-300 hover:text-white hover:border-slate-600 transition active:scale-95">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          <button id="btn-install-guide" type="button" title="Установить на экран Android"
+            class="p-2.5 rounded-xl bg-[#181b22] border border-[#2a2f3d] text-emerald-400 hover:bg-[#212530] transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
           </button>
         </div>
       </div>
 
-      <!-- Сводка статистики (3 компактных счётчика) -->
-      <div class="grid grid-cols-3 gap-2 mt-3">
-        <button type="button" data-quick-status="in_progress"
-          class="stat-card text-left bg-[#161a23] hover:bg-[#1e2330] border border-[#252b38] rounded-xl px-3 py-2 transition active:scale-[0.98]">
-          <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-sky-400"></span> В процессе
-          </div>
-          <div id="stat-in-progress" class="text-base font-bold text-white mt-0.5">0</div>
-        </button>
-
-        <button type="button" data-quick-status="planned"
-          class="stat-card text-left bg-[#161a23] hover:bg-[#1e2330] border border-[#252b38] rounded-xl px-3 py-2 transition active:scale-[0.98]">
-          <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span> На будущее
-          </div>
-          <div id="stat-planned" class="text-base font-bold text-white mt-0.5">0</div>
-        </button>
-
-        <button type="button" data-quick-status="completed"
-          class="stat-card text-left bg-[#161a23] hover:bg-[#1e2330] border border-[#252b38] rounded-xl px-3 py-2 transition active:scale-[0.98]">
-          <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Завершено
-          </div>
-          <div id="stat-completed" class="text-base font-bold text-white mt-0.5">0</div>
-        </button>
-      </div>
-
-      <!-- Выдвижная строка поиска -->
-      <div id="search-bar-container" class="hidden mt-3">
+      <!-- Поиск и сортировка (выдвижная панель) -->
+      <div id="search-bar-container" class="hidden mt-3 space-y-2">
         <div class="relative">
-          <input id="search-input" type="text" placeholder="Поиск по названию, прогрессу, тегу или заметке..."
-            class="w-full bg-[#161a23] border border-[#252b38] focus:border-indigo-500 rounded-xl pl-9 pr-9 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+          <input id="search-input" type="text" placeholder="Поиск по названию, прогрессу или заметкам..."
+            class="w-full bg-[#181b22] border border-[#2a2f3d] focus:border-violet-500 rounded-xl pl-9 pr-9 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
           <svg class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
           </svg>
@@ -170,20 +140,30 @@
             </svg>
           </button>
         </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">Сортировка:</span>
+          <select id="sort-select"
+            class="bg-[#181b22] border border-[#2a2f3d] rounded-xl px-3 py-1.5 text-xs text-slate-200 outline-none focus:border-violet-500">
+            <option value="newest">Сначала обновлённые</option>
+            <option value="alpha">По алфавиту (А–Я)</option>
+            <option value="rating">По оценке (сначала высокие)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Вкладки категорий -->
-      <nav id="category-tabs" class="grid grid-cols-4 gap-1.5 bg-[#161a23] p-1 rounded-xl border border-[#252b38] mt-3">
+      <nav id="category-tabs" class="grid grid-cols-4 gap-1.5 bg-[#181b22] p-1 rounded-xl border border-[#2a2f3d] mt-3">
         <!-- Заполняется через JS -->
       </nav>
 
-      <!-- Горизонтальные фильтры статусов -->
+      <!-- Фильтры по статусам -->
       <div id="status-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 pb-0.5">
         <!-- Заполняется через JS -->
       </div>
     </header>
 
-    <!-- Список карточек медиа -->
+    <!-- Список карточек -->
     <main id="media-list" class="flex-1 px-4 pt-3 space-y-3">
       <!-- Карточки рендерятся динамически -->
     </main>
@@ -192,7 +172,7 @@
     <div class="fixed bottom-5 right-0 left-0 flex justify-center pointer-events-none z-30 px-4">
       <div class="w-full max-w-[640px] flex justify-end">
         <button id="btn-fab-add" type="button"
-          class="pointer-events-auto flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-semibold px-5 py-3.5 rounded-2xl shadow-lg shadow-indigo-950/80 border border-indigo-400/30 transition">
+          class="pointer-events-auto flex items-center gap-2 bg-violet-600 hover:bg-violet-500 active:scale-95 text-white font-semibold px-5 py-3.5 rounded-2xl shadow-lg shadow-violet-950/80 border border-violet-400/30 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -201,14 +181,14 @@
       </div>
     </div>
 
-    <!-- Модальное окно (Bottom Sheet) Добавления / Редактирования тайтла -->
-    <div id="modal-editor" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center">
-      <div class="w-full max-w-[640px] bg-[#161a23] border-t sm:border border-[#252b38] rounded-t-3xl sm:rounded-3xl p-5 max-h-[92vh] overflow-y-auto animate-sheet shadow-2xl">
+    <!-- Модальное окно (Bottom Sheet) Добавления / Редактирования -->
+    <div id="modal-editor" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="w-full max-w-[640px] bg-[#181b22] border-t sm:border border-[#2a2f3d] rounded-t-3xl sm:rounded-3xl p-5 max-h-[94vh] overflow-y-auto animate-sheet shadow-2xl">
         <div class="w-10 h-1 bg-slate-700 rounded-full mx-auto mb-4 sm:hidden"></div>
 
         <div class="flex items-center justify-between mb-4">
           <h2 id="editor-title" class="text-lg font-bold text-white">Новая запись</h2>
-          <button id="btn-close-editor" type="button" class="p-2 rounded-xl bg-[#1e2330] text-slate-400 hover:text-white">
+          <button id="btn-close-editor" type="button" class="p-2 rounded-xl bg-[#212530] text-slate-400 hover:text-white">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -218,29 +198,85 @@
         <form id="media-form" class="space-y-4">
           <input type="hidden" id="field-id" />
 
-          <!-- Название -->
-          <div>
-            <label for="field-title" class="block text-xs font-medium text-slate-300 mb-1.5">Название *</label>
-            <input id="field-title" type="text" required placeholder="Например: Cyberpunk 2077 или Разделение"
-              class="w-full bg-[#0d0f14] border border-[#252b38] focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
-          </div>
-
           <!-- Категория -->
           <div>
             <label class="block text-xs font-medium text-slate-300 mb-1.5">Категория</label>
             <div class="grid grid-cols-3 gap-2" id="category-selector">
               <button type="button" data-cat="game"
                 class="cat-option py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                <span>🎮</span> Игра
+                <span>🎮</span> Игры
               </button>
               <button type="button" data-cat="series"
                 class="cat-option py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-                <span>🎬</span> Сериал
+                <span>🎬</span> Сериалы
               </button>
               <button type="button" data-cat="anime"
                 class="cat-option py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition">
                 <span>⛩️</span> Аниме
               </button>
+            </div>
+          </div>
+
+          <!-- Название и кнопка поиска обложек -->
+          <div>
+            <label for="field-title" class="block text-xs font-medium text-slate-300 mb-1.5">Название *</label>
+            <div class="flex gap-2">
+              <input id="field-title" type="text" required placeholder="Введите название для поиска обложки..."
+                class="flex-1 min-w-0 bg-[#0f1115] border border-[#2a2f3d] focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+              <button id="btn-search-covers" type="button"
+                class="shrink-0 px-3.5 py-2.5 rounded-xl bg-[#212530] hover:bg-slate-700 border border-[#2a2f3d] text-xs font-semibold text-white flex items-center gap-1.5 transition active:scale-95">
+                <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+                </svg>
+                <span>Найти</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Блок подбора обложки -->
+          <div class="bg-[#0f1115] border border-[#2a2f3d] rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-medium text-slate-300 flex items-center gap-1.5">
+                <span>🖼️ Обложка</span>
+                <span id="cover-search-spinner" class="hidden text-[11px] text-violet-400 animate-pulse">поиск...</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-toggle-manual-url" type="button"
+                  class="text-[11px] px-2.5 py-1 rounded-lg bg-[#181b22] border border-[#2a2f3d] text-slate-300 hover:text-white transition">
+                  Вставить ссылку вручную
+                </button>
+                <button id="btn-remove-cover" type="button"
+                  class="hidden text-[11px] px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 hover:bg-rose-500/20 transition">
+                  Убрать обложку
+                </button>
+              </div>
+            </div>
+
+            <!-- Поле ручного ввода URL картинки -->
+            <div id="manual-cover-container" class="hidden">
+              <input id="field-cover-url" type="url" placeholder="https://example.com/poster.jpg"
+                class="w-full bg-[#181b22] border border-[#2a2f3d] focus:border-violet-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none transition" />
+            </div>
+
+            <!-- Выбранное превью + горизонтальная лента найденных постеров -->
+            <div class="flex items-start gap-3">
+              <!-- Текущая выбранная обложка (2:3) -->
+              <div class="shrink-0">
+                <div id="selected-cover-preview"
+                  class="w-[64px] h-[96px] rounded-xl bg-[#181b22] border border-[#2a2f3d] overflow-hidden flex items-center justify-center text-slate-500 relative">
+                  <span class="text-[10px] text-center px-1 leading-tight">Нет фото</span>
+                </div>
+                <span class="block text-[10px] text-center text-slate-500 mt-1">Выбрано</span>
+              </div>
+
+              <!-- Горизонтальная лента результатов поиска -->
+              <div class="flex-1 min-w-0">
+                <div id="cover-results-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 min-h-[96px]">
+                  <div class="text-xs text-slate-500 py-6 px-2">
+                    Введи название тайтла выше — обложки подберутся автоматически
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -267,48 +303,33 @@
             </div>
           </div>
 
-          <!-- Текущий прогресс -->
+          <!-- Прогресс -->
           <div>
             <label for="field-progress" class="block text-xs font-medium text-slate-300 mb-1.5">
-              Где остановился <span class="text-slate-500 font-normal">(число в конце можно увеличивать кнопкой +1)</span>
+              Прогресс <span class="text-slate-500 font-normal">(число в конце увеличивается кнопкой +1)</span>
             </label>
-            <input id="field-progress" type="text" placeholder="Например: 2 сезон, 8 серия или Глава 4"
-              class="w-full bg-[#0d0f14] border border-[#252b38] focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+            <input id="field-progress" type="text" placeholder="Например: 2 сезон, 6 серия или Глава 3 / 24 ч."
+              class="w-full bg-[#0f1115] border border-[#2a2f3d] focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
           </div>
 
-          <!-- Платформа или тег -->
-          <div>
-            <label for="field-tag" class="block text-xs font-medium text-slate-300 mb-1.5">Платформа / Источник / Тег</label>
-            <input id="field-tag" type="text" placeholder="PC, Steam Deck, PS5, Кинопоиск, Кооп с другом..."
-              class="w-full bg-[#0d0f14] border border-[#252b38] focus:border-indigo-500 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <button type="button" class="tag-chip text-[11px] px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#252b38] text-slate-400 hover:text-white">PC</button>
-              <button type="button" class="tag-chip text-[11px] px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#252b38] text-slate-400 hover:text-white">Steam Deck</button>
-              <button type="button" class="tag-chip text-[11px] px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#252b38] text-slate-400 hover:text-white">PS5</button>
-              <button type="button" class="tag-chip text-[11px] px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#252b38] text-slate-400 hover:text-white">Switch</button>
-              <button type="button" class="tag-chip text-[11px] px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#252b38] text-slate-400 hover:text-white">Netflix</button>
-              <button type="button" class="tag-chip text-[11px] px-2.5 py-1 rounded-lg bg-[#0d0f14] border border-[#252b38] text-slate-400 hover:text-white">Онгоинг</button>
-            </div>
-          </div>
-
-          <!-- Оценка 1-10 -->
+          <!-- Оценка 1..10 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-medium text-slate-300">Личная оценка</label>
+              <label class="text-xs font-medium text-slate-300">Личная оценка (1–10)</label>
               <button type="button" id="btn-clear-rating" class="text-[11px] text-slate-500 hover:text-slate-300">Сбросить</button>
             </div>
             <div id="rating-selector" class="grid grid-cols-10 gap-1">
-              <!-- 1..10 генерируется через JS -->
+              <!-- Генерируется через JS -->
             </div>
           </div>
 
-          <!-- Заметка на будущее / Напоминание сюжета -->
+          <!-- Заметка -->
           <div>
             <label for="field-notes" class="block text-xs font-medium text-slate-300 mb-1.5">
-              Заметка (планы на будущее, кто посоветовал, детали сюжета)
+              Заметка на будущее / Детали сюжета
             </label>
-            <textarea id="field-notes" rows="3" placeholder="Например: Посоветовал Саша. Проходить после дополнения Phantom Liberty..."
-              class="w-full bg-[#0d0f14] border border-[#252b38] focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition resize-none"></textarea>
+            <textarea id="field-notes" rows="3" placeholder="Например: Посоветовал друг. Проходить после основного сюжета..."
+              class="w-full bg-[#0f1115] border border-[#2a2f3d] focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition resize-none"></textarea>
           </div>
 
           <!-- Кнопки сохранения и удаления -->
@@ -318,7 +339,7 @@
               Удалить
             </button>
             <button type="submit"
-              class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm shadow-md transition active:scale-[0.99]">
+              class="flex-1 py-3 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-sm shadow-md transition active:scale-[0.99]">
               Сохранить запись
             </button>
           </div>
@@ -326,36 +347,69 @@
       </div>
     </div>
 
-    <!-- Модальное окно инструкции установки PWA на Android -->
-    <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center">
-      <div class="w-full max-w-[640px] bg-[#161a23] border-t sm:border border-[#252b38] rounded-t-3xl sm:rounded-3xl p-5 animate-sheet shadow-2xl">
+    <!-- Модальное окно экспорта/импорта JSON -->
+    <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="w-full max-w-[640px] bg-[#181b22] border-t sm:border border-[#2a2f3d] rounded-t-3xl sm:rounded-3xl p-5 animate-sheet shadow-2xl">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <span class="text-emerald-400">📲</span> Установка на экран Android
-          </h3>
-          <button type="button" class="close-aux-modal p-2 rounded-xl bg-[#1e2330] text-slate-400 hover:text-white">
+          <h3 class="text-base font-bold text-white">Резервная копия данных (JSON)</h3>
+          <button type="button" class="close-aux-modal p-2 rounded-xl bg-[#212530] text-slate-400 hover:text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <p class="text-xs text-slate-300 leading-relaxed mb-3">
-          Это приложение работает как <strong class="text-white">PWA (Progressive Web App)</strong> — оно устанавливается на смартфон без Google Play и открывается на весь экран без адресной строки браузера.
+        <p class="text-xs text-slate-400 leading-relaxed mb-4">
+          Все записи и ссылки на обложки сохраняются в <code class="text-slate-300">localStorage</code> на устройстве. Выгрузи JSON-файл для переноса на другое устройство или создания бэкапа.
         </p>
 
-        <ol class="space-y-2.5 text-xs text-slate-300 bg-[#0d0f14] border border-[#252b38] rounded-2xl p-3.5">
+        <div class="space-y-2.5">
+          <button id="btn-export-json" type="button"
+            class="w-full py-3 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Экспорт JSON (скачать файл)
+          </button>
+
+          <label for="input-import-json"
+            class="w-full py-3 px-4 rounded-xl bg-[#0f1115] border border-[#2a2f3d] hover:border-slate-500 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Импорт JSON (загрузить из файла)
+          </label>
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно инструкции установки PWA на Android -->
+    <div id="modal-install" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center">
+      <div class="w-full max-w-[640px] bg-[#181b22] border-t sm:border border-[#2a2f3d] rounded-t-3xl sm:rounded-3xl p-5 animate-sheet shadow-2xl">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <span class="text-emerald-400">📲</span> Установка на экран Android
+          </h3>
+          <button type="button" class="close-aux-modal p-2 rounded-xl bg-[#212530] text-slate-400 hover:text-white">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <ol class="space-y-2.5 text-xs text-slate-300 bg-[#0f1115] border border-[#2a2f3d] rounded-2xl p-3.5">
           <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center shrink-0">1</span>
-            <span>Открой этот файл или ссылку в браузере <strong class="text-white">Google Chrome</strong> на Android.</span>
+            <span class="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 font-bold flex items-center justify-center shrink-0">1</span>
+            <span>Открой страницу приложения на GitHub Pages в браузере <strong class="text-white">Google Chrome</strong> на Android.</span>
           </li>
           <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center shrink-0">2</span>
+            <span class="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 font-bold flex items-center justify-center shrink-0">2</span>
             <span>Нажми на кнопку меню браузера (<strong class="text-white">три точки ⋮</strong> в правом верхнем углу).</span>
           </li>
           <li class="flex items-start gap-2.5">
-            <span class="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold flex items-center justify-center shrink-0">3</span>
-            <span>Выбери пункт <strong class="text-emerald-400">«Добавить на главный экран»</strong> или <strong class="text-emerald-400">«Установить приложение»</strong>.</span>
+            <span class="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 font-bold flex items-center justify-center shrink-0">3</span>
+            <span>Выбери <strong class="text-emerald-400">«Добавить на главный экран»</strong> или <strong class="text-emerald-400">«Установить приложение»</strong>.</span>
           </li>
         </ol>
 
@@ -364,51 +418,14 @@
           Установить сейчас в один клик
         </button>
 
-        <button type="button" class="close-aux-modal w-full mt-3 py-2.5 rounded-xl bg-[#1e2330] hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
-          Понятно
+        <button type="button" class="close-aux-modal w-full mt-3 py-2.5 rounded-xl bg-[#212530] hover:bg-slate-700 text-slate-200 font-medium text-xs transition">
+          Закрыть
         </button>
       </div>
     </div>
 
-    <!-- Модальное окно резервного копирования (Экспорт / Импорт JSON) -->
-    <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center">
-      <div class="w-full max-w-[640px] bg-[#161a23] border-t sm:border border-[#252b38] rounded-t-3xl sm:rounded-3xl p-5 animate-sheet shadow-2xl">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-white">Резервная копия данных</h3>
-          <button type="button" class="close-aux-modal p-2 rounded-xl bg-[#1e2330] text-slate-400 hover:text-white">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <p class="text-xs text-slate-400 leading-relaxed mb-4">
-          Все записи хранятся локально в памяти устройства. Выгружай файл <code class="text-slate-300">.json</code>, чтобы не потерять прогресс при очистке браузера или переносе на новый телефон.
-        </p>
-
-        <div class="space-y-2.5">
-          <button id="btn-export-json" type="button"
-            class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Скачать бэкап (JSON)
-          </button>
-
-          <label for="input-import-json"
-            class="w-full py-3 px-4 rounded-xl bg-[#0d0f14] border border-[#252b38] hover:border-slate-500 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            Восстановить из файла (JSON)
-          </label>
-          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-        </div>
-      </div>
-    </div>
-
     <!-- Всплывающее уведомление (Toast) -->
-    <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#1e2330] border border-slate-600 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap">
+    <div id="toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#212530] border border-slate-600 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl whitespace-nowrap">
       Сообщение
     </div>
 
@@ -416,26 +433,32 @@
 
   <script>
     /**
-     * 1. ГЕНЕРАЦИЯ PWA MANIFEST НА ЛЕТУ
-     * Позволяет браузеру Android распознать страницу как устанавливаемое приложение
-     * даже при запуске из одного HTML-файла.
+     * 1. ДИНАМИЧЕСКИЙ WEB APP MANIFEST (BLOB URL + SVG ICON)
      */
     (function setupPWAManifest() {
       try {
         const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-          <rect width="512" height="512" rx="112" fill="#161a23"/>
-          <path d="M144 112h224a32 32 0 0 1 32 32v272l-144-72-144 72V144a32 32 0 0 1 32-32z" fill="#6366f1"/>
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="50%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#f43f5e"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="#0f1115"/>
+          <rect x="20" y="20" width="472" height="472" rx="96" fill="none" stroke="url(#g)" stroke-width="20"/>
+          <path d="M152 116h208a28 28 0 0 1 28 28v264l-132-66-132 66V144a28 28 0 0 1 28-28z" fill="url(#g)"/>
         </svg>`;
         const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
         const manifest = {
           name: 'MediaLog — Трекер игр, сериалов и аниме',
           short_name: 'MediaLog',
-          description: 'Личный трекер прогресса в играх, сериалах, аниме и заметок на будущее',
-          start_url: '.',
+          description: 'Персональный трекер прохождений игр, просмотров сериалов, аниме и заметок на будущее',
+          start_url: './',
           display: 'standalone',
-          background_color: '#0d0f14',
-          theme_color: '#0d0f14',
+          background_color: '#0f1115',
+          theme_color: '#0f1115',
           icons: [
             { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
             { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
@@ -443,81 +466,89 @@
         };
 
         const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestLink = document.getElementById('pwa-manifest');
-        if (manifestLink) {
-          manifestLink.href = URL.createObjectURL(blob);
-        }
+        const linkEl = document.getElementById('pwa-manifest');
+        if (linkEl) linkEl.href = URL.createObjectURL(blob);
       } catch (err) {
-        console.warn('Не удалось создать динамический манифест:', err);
+        console.warn('Ошибка генерации PWA Manifest:', err);
       }
     })();
 
     /**
-     * 2. КОНФИГУРАЦИЯ КАТЕГОРИЙ, СТАТУСОВ И СОСТОЯНИЯ ПРИЛОЖЕНИЯ
+     * 2. КОНСТАНТЫ КАТЕГОРИЙ, СТАТУСОВ И СОСТОЯНИЯ
      */
-    const STORAGE_KEY = 'medialog_items_v1';
-    const INIT_FLAG_KEY = 'medialog_initialized_v1';
+    const STORAGE_KEY = 'medialog_entries_v2';
+    const INIT_FLAG_KEY = 'medialog_init_flag_v2';
 
     const CATEGORIES = {
-      all:    { label: 'Все',     icon: '' },
-      game:   { label: 'Игры',    icon: '🎮', badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
-      series: { label: 'Сериалы', icon: '🎬', badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
-      anime:  { label: 'Аниме',   icon: '⛩️', badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/30' }
+      all: { label: 'Все', icon: '' },
+      game: {
+        label: 'Игры',
+        icon: '🎮',
+        accentHex: '#10b981',
+        badgeClass: 'bg-[#10b981]/15 text-[#34d399] border-[#10b981]/35',
+        placeholderBg: 'from-emerald-950/80 to-slate-900'
+      },
+      series: {
+        label: 'Сериалы',
+        icon: '🎬',
+        accentHex: '#8b5cf6',
+        badgeClass: 'bg-[#8b5cf6]/15 text-[#a78bfa] border-[#8b5cf6]/35',
+        placeholderBg: 'from-violet-950/80 to-slate-900'
+      },
+      anime: {
+        label: 'Аниме',
+        icon: '⛩️',
+        accentHex: '#f43f5e',
+        badgeClass: 'bg-[#f43f5e]/15 text-[#fb7185] border-[#f43f5e]/35',
+        placeholderBg: 'from-rose-950/80 to-slate-900'
+      }
     };
 
     const STATUSES = {
-      all:         { label: 'Все статусы' },
+      all:         { label: 'Все' },
       in_progress: { label: 'В процессе', dotClass: 'bg-sky-400',     pillClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
       planned:     { label: 'На будущее', dotClass: 'bg-amber-400',   pillClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
       completed:   { label: 'Пройдено',   dotClass: 'bg-emerald-400', pillClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
       paused:      { label: 'На паузе',   dotClass: 'bg-slate-400',   pillClass: 'bg-slate-500/15 text-slate-300 border-slate-500/30' }
     };
 
-    // Демонстрационные записи при первом запуске
-    const SAMPLE_ITEMS = [
+    // 3 демонстрационных примера при первом запуске (по одному на категорию)
+    const DEMO_ITEMS = [
       {
-        id: 'demo-1',
-        title: 'Clair Obscur: Expedition 33',
+        id: 'demo-game-1',
+        title: 'Cyberpunk 2077: Phantom Liberty',
         category: 'game',
         status: 'in_progress',
-        progress: 'Акт 2, Глава 4',
-        tag: 'PC / Game Pass',
+        progress: 'Глава 3 / 24 ч.',
         rating: 9,
-        notes: 'Прокачать парирование перед боссом в монолите. Не забыть вернуться в стартовую локацию за пропущенным дневником.',
-        updatedAt: Date.now() - 1000 * 60 * 30
+        coverUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg',
+        coverFallbacks: ['https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg'],
+        notes: 'Пройти все заказы мистера Хэндса в Пёсьем городе перед финальной миссией.',
+        updatedAt: Date.now() - 1000 * 60 * 15
       },
       {
-        id: 'demo-2',
+        id: 'demo-series-1',
         title: 'Разделение (Severance)',
         category: 'series',
         status: 'in_progress',
         progress: '2 сезон, 6 серия',
-        tag: 'Apple TV+',
         rating: 10,
-        notes: 'Смотреть внимательно детали на экране терминала MDR. После финала сезона глянуть разбор теорий.',
-        updatedAt: Date.now() - 1000 * 60 * 120
+        coverUrl: 'https://static.tvmaze.com/uploads/images/medium_portrait/388/971449.jpg',
+        coverFallbacks: [],
+        notes: 'Посоветовал друг. Обратить внимание на детали в отделе макроданных.',
+        updatedAt: Date.now() - 1000 * 60 * 60
       },
       {
-        id: 'demo-3',
+        id: 'demo-anime-1',
         title: 'Провожающая в последний путь Фрирен',
         category: 'anime',
-        status: 'completed',
-        progress: '1 сезон (28/28 серий)',
-        tag: 'Фэнтези',
-        rating: 10,
-        notes: 'Жду выход 2 сезона. Отличная музыка Эвана Колла.',
-        updatedAt: Date.now() - 1000 * 60 * 60 * 24
-      },
-      {
-        id: 'demo-4',
-        title: 'Kingdom Come: Deliverance II',
-        category: 'game',
         status: 'planned',
-        progress: 'В бэклоге',
-        tag: 'Steam Deck / PC',
+        progress: '1 сезон, 1 серия',
         rating: null,
-        notes: 'Начать на длинных выходных, когда выйдут все патчи оптимизации. Вспомнить концовку первой части.',
-        updatedAt: Date.now() - 1000 * 60 * 60 * 48
+        coverUrl: 'https://cdn.myanimelist.net/images/anime/1015/138006l.jpg',
+        coverFallbacks: [],
+        notes: 'Посмотреть на выходных целиком, все хвалят атмосферу и саундтрек.',
+        updatedAt: Date.now() - 1000 * 60 * 180
       }
     ];
 
@@ -526,29 +557,34 @@
       activeCategory: 'all',
       activeStatus: 'all',
       searchQuery: '',
+      sortBy: 'newest',
       formCategory: 'game',
       formStatus: 'in_progress',
       formRating: null,
+      formCoverUrl: '',
+      formCoverFallbacks: [],
+      coverSearchResults: [],
+      coverSearchToken: 0,
       deferredInstallPrompt: null,
       pendingDeleteId: null
     };
 
     /**
-     * 3. РАБОТА С LOCALSTORAGE И БЭКАПАМИ
+     * 3. ХРАНИЛИЩЕ LOCALSTORAGE
      */
     function loadItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const initialized = localStorage.getItem(INIT_FLAG_KEY);
         if (!raw && !initialized) {
-          state.items = [...SAMPLE_ITEMS];
+          state.items = [...DEMO_ITEMS];
           localStorage.setItem(INIT_FLAG_KEY, '1');
           saveItems();
         } else {
           state.items = raw ? JSON.parse(raw) : [];
         }
-      } catch (e) {
-        console.error('Ошибка чтения хранилища:', e);
+      } catch (err) {
+        console.error('Ошибка загрузки localStorage:', err);
         state.items = [];
       }
     }
@@ -557,13 +593,13 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
         localStorage.setItem(INIT_FLAG_KEY, '1');
-      } catch (e) {
-        showToast('Не удалось сохранить данные в память браузера');
+      } catch (err) {
+        showToast('Не удалось сохранить данные в localStorage');
       }
     }
 
     /**
-     * 4. УТИЛИТЫ (Экранирование HTML, Toast, Умный инкремент +1)
+     * 4. УТИЛИТЫ И ОБРАБОТКА FALLBACK КАРТИНОК
      */
     function escapeHTML(str) {
       if (!str) return '';
@@ -576,46 +612,265 @@
     }
 
     let toastTimer = null;
-    function showToast(message) {
+    function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.remove('hidden', 'animate-toast');
-      void el.offsetWidth; // перезапуск анимации
+      void el.offsetWidth;
       el.classList.add('animate-toast');
-
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 2600);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    // Увеличивает последнее число в строке прогресса на +1 (например: "2 сезон, 6 серия" -> "2 сезон, 7 серия")
+    // Увеличивает последнее число в строке прогресса на +1
     function incrementProgressText(text) {
       if (!text) return null;
       const match = text.match(/^(.*?)(\d+)([^\d]*)$/);
       if (!match) return null;
-      const nextNum = parseInt(match[2], 10) + 1;
-      return `${match[1]}${nextNum}${match[3]}`;
+      const nextVal = parseInt(match[2], 10) + 1;
+      return `${match[1]}${nextVal}${match[3]}`;
+    }
+
+    // Глобальный обработчик ошибок загрузки обложек (переключает на резервный URL или заглушку)
+    window.handlePosterError = function(imgEl) {
+      try {
+        const rawFallbacks = imgEl.dataset.fallbacks || '';
+        const list = rawFallbacks ? rawFallbacks.split('||').filter(Boolean) : [];
+        if (list.length > 0) {
+          const nextUrl = list.shift();
+          imgEl.dataset.fallbacks = list.join('||');
+          imgEl.src = nextUrl;
+          return;
+        }
+      } catch (e) {}
+
+      // Если все URL исчерпаны — показываем стильную заглушку
+      const parent = imgEl.parentElement;
+      if (parent && parent.dataset.fallbackHtml) {
+        parent.innerHTML = parent.dataset.fallbackHtml;
+      } else {
+        imgEl.style.display = 'none';
+      }
+    };
+
+    /**
+     * 5. АВТОМАТИЧЕСКИЙ ПОИСК ОБЛОЖЕК БЕЗ API-КЛЮЧЕЙ И БЕЗ CORS-БЛОКИРОВОК
+     */
+    async function fetchWikipediaPosters(query, lang = 'ru', limit = 5) {
+      const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrlimit=${limit}&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*`;
+      const res = await fetch(url);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const pages = data?.query?.pages ? Object.values(data.query.pages) : [];
+      return pages
+        .filter(p => p.thumbnail && p.thumbnail.source)
+        .map(p => ({
+          title: p.title,
+          url: p.thumbnail.source,
+          fallbacks: [],
+          source: `Wiki (${lang.toUpperCase()})`
+        }));
+    }
+
+    async function searchAnimeCovers(query) {
+      const res = await fetch(`https://api.jikan.moe/v4/anime?q=${encodeURIComponent(query)}&limit=8`);
+      if (!res.ok) return [];
+      const json = await res.json();
+      const list = Array.isArray(json.data) ? json.data : [];
+      return list
+        .map(item => {
+          const large = item?.images?.jpg?.large_image_url;
+          const regular = item?.images?.jpg?.image_url;
+          if (!large && !regular) return null;
+          return {
+            title: item.title_english || item.title,
+            url: large || regular,
+            fallbacks: large && regular && large !== regular ? [regular] : [],
+            source: 'MAL'
+          };
+        })
+        .filter(Boolean);
+    }
+
+    async function searchSeriesCovers(query) {
+      const tvmazePromise = fetch(`https://api.tvmaze.com/search/shows?q=${encodeURIComponent(query)}`)
+        .then(r => (r.ok ? r.json() : []))
+        .then(list =>
+          (Array.isArray(list) ? list : [])
+            .map(entry => {
+              const show = entry.show || {};
+              const med = show.image?.medium ? show.image.medium.replace(/^http:\/\//i, 'https://') : '';
+              const orig = show.image?.original ? show.image.original.replace(/^http:\/\//i, 'https://') : '';
+              if (!med && !orig) return null;
+              return {
+                title: show.name || query,
+                url: med || orig,
+                fallbacks: med && orig && med !== orig ? [orig] : [],
+                source: 'TVmaze'
+              };
+            })
+            .filter(Boolean)
+        )
+        .catch(() => []);
+
+      const wikiRuPromise = fetchWikipediaPosters(`${query} сериал`, 'ru', 5).catch(() => []);
+      const wikiEnPromise = fetchWikipediaPosters(`${query} TV series`, 'en', 5).catch(() => []);
+
+      const [tvmaze, wikiRu, wikiEn] = await Promise.all([tvmazePromise, wikiRuPromise, wikiEnPromise]);
+      return [...tvmaze, ...wikiRu, ...wikiEn];
+    }
+
+    async function searchGameCovers(query) {
+      const cheapSharkPromise = fetch(`https://www.cheapshark.com/api/1.0/games?title=${encodeURIComponent(query)}&limit=8`)
+        .then(r => (r.ok ? r.json() : []))
+        .then(list => {
+          const seenApps = new Set();
+          return (Array.isArray(list) ? list : [])
+            .map(game => {
+              const title = game.external || query;
+              const thumb = game.thumb ? game.thumb.replace(/^http:\/\//i, 'https://') : '';
+              if (game.steamAppID) {
+                if (seenApps.has(game.steamAppID)) return null;
+                seenApps.add(game.steamAppID);
+                const portrait = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.steamAppID}/library_600x900.jpg`;
+                const header = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.steamAppID}/header.jpg`;
+                const fallbacks = [header];
+                if (thumb) fallbacks.push(thumb);
+                return {
+                  title,
+                  url: portrait,
+                  fallbacks,
+                  source: 'Steam'
+                };
+              }
+              if (thumb) {
+                return { title, url: thumb, fallbacks: [], source: 'CheapShark' };
+              }
+              return null;
+            })
+            .filter(Boolean);
+        })
+        .catch(() => []);
+
+      const wikiRuPromise = fetchWikipediaPosters(`${query} игра`, 'ru', 5).catch(() => []);
+      const wikiEnPromise = fetchWikipediaPosters(`${query} video game`, 'en', 5).catch(() => []);
+
+      const [steamGames, wikiRu, wikiEn] = await Promise.all([cheapSharkPromise, wikiRuPromise, wikiEnPromise]);
+      return [...steamGames, ...wikiRu, ...wikiEn];
+    }
+
+    async function performCoverSearch(rawQuery) {
+      const query = rawQuery.trim();
+      const stripEl = document.getElementById('cover-results-strip');
+      const spinnerEl = document.getElementById('cover-search-spinner');
+
+      if (query.length < 2) {
+        spinnerEl.classList.add('hidden');
+        stripEl.innerHTML = `<div class="text-xs text-slate-500 py-6 px-2">Введи минимум 2 символа для поиска обложек</div>`;
+        return;
+      }
+
+      const token = ++state.coverSearchToken;
+      spinnerEl.classList.remove('hidden');
+
+      try {
+        let results = [];
+        if (state.formCategory === 'anime') {
+          results = await searchAnimeCovers(query);
+          // Если аниме введено на русском и Jikan не нашёл — добираем через Википедию
+          if (results.length === 0) {
+            results = await fetchWikipediaPosters(`${query} аниме`, 'ru', 5);
+          }
+        } else if (state.formCategory === 'series') {
+          results = await searchSeriesCovers(query);
+        } else {
+          results = await searchGameCovers(query);
+        }
+
+        // Игнорируем устаревший ответ, если пользователь уже ввёл новый текст
+        if (token !== state.coverSearchToken) return;
+
+        // Удаляем дубликаты по основному URL
+        const uniqueMap = new Map();
+        results.forEach(item => {
+          if (item && item.url && !uniqueMap.has(item.url)) {
+            uniqueMap.set(item.url, item);
+          }
+        });
+
+        state.coverSearchResults = Array.from(uniqueMap.values()).slice(0, 12);
+        renderCoverStrip();
+      } catch (err) {
+        if (token !== state.coverSearchToken) return;
+        stripEl.innerHTML = `<div class="text-xs text-rose-400 py-6 px-2">Не удалось загрузить обложки. Проверь интернет или вставь ссылку вручную.</div>`;
+      } finally {
+        if (token === state.coverSearchToken) {
+          spinnerEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function renderSelectedCoverPreview() {
+      const previewEl = document.getElementById('selected-cover-preview');
+      const removeBtn = document.getElementById('btn-remove-cover');
+
+      if (state.formCoverUrl) {
+        removeBtn.classList.remove('hidden');
+        const fallbacksAttr = escapeHTML((state.formCoverFallbacks || []).join('||'));
+        previewEl.dataset.fallbackHtml = `<span class="text-[10px] text-center px-1 text-rose-400 leading-tight">Ошибка фото</span>`;
+        previewEl.innerHTML = `
+          <img src="${escapeHTML(state.formCoverUrl)}"
+               data-fallbacks="${fallbacksAttr}"
+               onerror="window.handlePosterError(this)"
+               alt="Выбранная обложка"
+               class="w-full h-full object-cover" />
+        `;
+      } else {
+        removeBtn.classList.add('hidden');
+        previewEl.dataset.fallbackHtml = '';
+        previewEl.innerHTML = `<span class="text-[10px] text-center px-1 leading-tight">Нет фото</span>`;
+      }
+    }
+
+    function renderCoverStrip() {
+      const stripEl = document.getElementById('cover-results-strip');
+      if (state.coverSearchResults.length === 0) {
+        stripEl.innerHTML = `<div class="text-xs text-slate-500 py-6 px-2">Постеры не найдены. Попробуй изменить название или вставь ссылку вручную.</div>`;
+        return;
+      }
+
+      stripEl.innerHTML = state.coverSearchResults
+        .map((item, index) => {
+          const isSelected = state.formCoverUrl === item.url;
+          const borderClass = isSelected
+            ? 'ring-2 ring-violet-500 border-violet-400'
+            : 'border-[#2a2f3d] hover:border-slate-500';
+          const fallbacksAttr = escapeHTML((item.fallbacks || []).join('||'));
+
+          return `
+            <button type="button" data-pick-cover="${index}" title="${escapeHTML(item.title)} (${escapeHTML(item.source)})"
+              class="shrink-0 w-[64px] h-[96px] rounded-xl bg-[#181b22] border overflow-hidden relative group transition active:scale-95 ${borderClass}">
+              <img src="${escapeHTML(item.url)}"
+                   data-fallbacks="${fallbacksAttr}"
+                   onerror="window.handlePosterError(this)"
+                   alt="${escapeHTML(item.title)}"
+                   class="w-full h-full object-cover" />
+              <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[9px] text-slate-200 px-1 py-0.5 truncate">
+                ${escapeHTML(item.source)}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
     }
 
     /**
-     * 5. РЕНДЕРИНГ ИНТЕРФЕЙСА
+     * 6. РЕНДЕРИНГ ОСНОВНОГО ИНТЕРФЕЙСА
      */
     function renderAll() {
-      renderStats();
       renderCategoryTabs();
       renderStatusChips();
       renderMediaList();
-    }
-
-    function renderStats() {
-      const inProgress = state.items.filter(i => i.status === 'in_progress').length;
-      const planned = state.items.filter(i => i.status === 'planned').length;
-      const completed = state.items.filter(i => i.status === 'completed').length;
-
-      document.getElementById('stat-in-progress').textContent = inProgress;
-      document.getElementById('stat-planned').textContent = planned;
-      document.getElementById('stat-completed').textContent = completed;
     }
 
     function renderCategoryTabs() {
@@ -627,35 +882,39 @@
         anime: state.items.filter(i => i.category === 'anime').length
       };
 
-      container.innerHTML = Object.entries(CATEGORIES).map(([key, cfg]) => {
-        const isActive = state.activeCategory === key;
-        const activeClasses = isActive
-          ? 'bg-[#252b38] text-white shadow-xs'
-          : 'text-slate-400 hover:text-slate-200';
-        return `
-          <button type="button" data-tab-cat="${key}"
-            class="py-2 px-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1 ${activeClasses}">
-            <span>${cfg.label}</span>
-            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-indigo-500/30 text-indigo-200' : 'bg-[#0d0f14] text-slate-500'}">${counts[key]}</span>
-          </button>
-        `;
-      }).join('');
+      container.innerHTML = Object.entries(CATEGORIES)
+        .map(([key, cfg]) => {
+          const isActive = state.activeCategory === key;
+          const activeClasses = isActive
+            ? 'bg-[#252b38] text-white shadow-xs'
+            : 'text-slate-400 hover:text-slate-200';
+          return `
+            <button type="button" data-tab-cat="${key}"
+              class="py-2 px-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1 ${activeClasses}">
+              <span>${cfg.label}</span>
+              <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-violet-500/30 text-violet-200' : 'bg-[#0f1115] text-slate-500'}">${counts[key]}</span>
+            </button>
+          `;
+        })
+        .join('');
     }
 
     function renderStatusChips() {
       const container = document.getElementById('status-chips');
-      container.innerHTML = Object.entries(STATUSES).map(([key, cfg]) => {
-        const isActive = state.activeStatus === key;
-        const baseClass = isActive
-          ? 'bg-indigo-600 text-white border-indigo-500'
-          : 'bg-[#161a23] text-slate-400 border-[#252b38] hover:text-slate-200';
-        return `
-          <button type="button" data-chip-status="${key}"
-            class="shrink-0 px-3 py-1.5 rounded-full border text-xs font-medium transition ${baseClass}">
-            ${cfg.label}
-          </button>
-        `;
-      }).join('');
+      container.innerHTML = Object.entries(STATUSES)
+        .map(([key, cfg]) => {
+          const isActive = state.activeStatus === key;
+          const baseClass = isActive
+            ? 'bg-violet-600 text-white border-violet-500'
+            : 'bg-[#181b22] text-slate-400 border-[#2a2f3d] hover:text-slate-200';
+          return `
+            <button type="button" data-chip-status="${key}"
+              class="shrink-0 px-3 py-1.5 rounded-full border text-xs font-medium transition ${baseClass}">
+              ${cfg.label}
+            </button>
+          `;
+        })
+        .join('');
     }
 
     function renderMediaList() {
@@ -670,106 +929,145 @@
           return (
             (item.title && item.title.toLowerCase().includes(query)) ||
             (item.progress && item.progress.toLowerCase().includes(query)) ||
-            (item.tag && item.tag.toLowerCase().includes(query)) ||
             (item.notes && item.notes.toLowerCase().includes(query))
           );
         })
-        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        .sort((a, b) => {
+          if (state.sortBy === 'alpha') {
+            return (a.title || '').localeCompare(b.title || '', 'ru');
+          }
+          if (state.sortBy === 'rating') {
+            const rA = typeof a.rating === 'number' ? a.rating : -1;
+            const rB = typeof b.rating === 'number' ? b.rating : -1;
+            if (rB !== rA) return rB - rA;
+          }
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
 
       if (filtered.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-[#161a23] border border-[#252b38] rounded-2xl p-8 text-center mt-2">
+          <div class="bg-[#181b22] border border-[#2a2f3d] rounded-2xl p-8 text-center mt-2">
             <div class="text-3xl mb-2">📭</div>
-            <h3 class="text-sm font-semibold text-white">Список пуст</h3>
+            <h3 class="text-sm font-semibold text-white">Записей пока нет</h3>
             <p class="text-xs text-slate-400 mt-1 max-w-xs mx-auto">
-              ${query ? 'По твоему запросу ничего не нашлось. Попробуй изменить фильтры.' : 'Нажми кнопку «Добавить» внизу экрана, чтобы записать игру, сериал или заметку на будущее.'}
+              ${query ? 'По этому запросу ничего не нашлось. Попробуй сбросить фильтры.' : 'Нажми «Добавить» внизу экрана, чтобы записать игру, сериал или заметку на будущее.'}
             </p>
           </div>
         `;
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => {
-        const cat = CATEGORIES[item.category] || CATEGORIES.game;
-        const st = STATUSES[item.status] || STATUSES.in_progress;
-        const canIncrement = Boolean(incrementProgressText(item.progress));
+      listEl.innerHTML = filtered
+        .map(item => {
+          const cat = CATEGORIES[item.category] || CATEGORIES.game;
+          const st = STATUSES[item.status] || STATUSES.in_progress;
+          const canIncrement = Boolean(incrementProgressText(item.progress));
 
-        return `
-          <article data-card-id="${escapeHTML(item.id)}"
-            class="bg-[#161a23] border border-[#252b38] hover:border-slate-700 rounded-2xl p-4 transition shadow-sm">
+          const placeholderHtml = `
+            <div class="w-full h-full bg-gradient-to-b ${cat.placeholderBg} flex flex-col items-center justify-center p-1 text-center">
+              <span class="text-2xl">${cat.icon}</span>
+              <span class="text-[9px] text-slate-400 mt-1 font-medium">${cat.label}</span>
+            </div>
+          `;
 
-            <!-- Верхний ряд: бейдж категории, статус, оценка -->
-            <div class="flex items-center justify-between gap-2 flex-wrap mb-2">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${cat.badgeClass}">
-                  <span>${cat.icon}</span> ${cat.label}
-                </span>
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-medium ${st.pillClass}">
-                  <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span> ${st.label}
-                </span>
-                ${item.tag ? `<span class="px-2 py-0.5 rounded-md bg-[#0d0f14] border border-[#252b38] text-[11px] text-slate-400">${escapeHTML(item.tag)}</span>` : ''}
+          const fallbacksAttr = escapeHTML((item.coverFallbacks || []).join('||'));
+          const posterContent = item.coverUrl
+            ? `<img src="${escapeHTML(item.coverUrl)}"
+                    data-fallbacks="${fallbacksAttr}"
+                    onerror="window.handlePosterError(this)"
+                    alt="${escapeHTML(item.title)}"
+                    class="w-full h-full object-cover" />`
+            : placeholderHtml;
+
+          return `
+            <article class="bg-[#181b22] border border-[#2a2f3d] hover:border-slate-600 rounded-2xl p-3.5 transition shadow-sm">
+              <div class="flex gap-3.5 items-start">
+                <!-- Вертикальная миниатюра обложки 2:3 -->
+                <div data-fallback-html="${escapeHTML(placeholderHtml)}"
+                  class="w-[76px] h-[114px] shrink-0 rounded-xl bg-[#0f1115] border border-[#2a2f3d] overflow-hidden shadow-md">
+                  ${posterContent}
+                </div>
+
+                <!-- Правая информационная часть -->
+                <div class="flex-1 min-w-0">
+                  <!-- Категория, статус, оценка -->
+                  <div class="flex items-center justify-between gap-1.5 flex-wrap mb-1.5">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${cat.badgeClass}">
+                        <span>${cat.icon}</span> ${cat.label}
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-medium ${st.pillClass}">
+                        <span class="w-1.5 h-1.5 rounded-full ${st.dotClass}"></span> ${st.label}
+                      </span>
+                    </div>
+
+                    ${typeof item.rating === 'number' ? `
+                      <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold">
+                        ★ ${item.rating}/10
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  <!-- Название -->
+                  <h2 class="text-[15px] font-bold text-white leading-snug break-words">${escapeHTML(item.title)}</h2>
+
+                  <!-- Строка прогресса + кнопка +1 и редактирование -->
+                  <div class="mt-2 flex items-center justify-between gap-2 bg-[#0f1115] border border-[#2a2f3d] rounded-xl px-2.5 py-2">
+                    <div class="min-w-0">
+                      <span class="text-[10px] uppercase tracking-wider text-slate-500 block">Прогресс</span>
+                      <span class="text-xs font-medium text-slate-200 truncate block">
+                        ${item.progress ? escapeHTML(item.progress) : 'Не указан'}
+                      </span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${canIncrement ? `
+                        <button type="button" data-action="increment" data-id="${escapeHTML(item.id)}"
+                          title="Увеличить прогресс на +1"
+                          class="px-2.5 py-1.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 border border-violet-500/40 text-violet-300 text-xs font-bold transition active:scale-90">
+                          +1
+                        </button>
+                      ` : ''}
+
+                      <button type="button" data-action="edit" data-id="${escapeHTML(item.id)}"
+                        aria-label="Редактировать"
+                        class="p-1.5 rounded-lg bg-[#181b22] hover:bg-[#212530] border border-[#2a2f3d] text-slate-300 hover:text-white transition active:scale-90">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
 
-              ${item.rating ? `
-                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400/10 border border-amber-400/25 text-amber-300 text-xs font-bold">
-                  ★ ${item.rating}/10
-                </span>
+              <!-- Блок заметки на будущее -->
+              ${item.notes ? `
+                <div class="mt-3 pl-3 border-l-2 border-violet-500/60 text-xs text-slate-300 leading-relaxed whitespace-pre-line">
+                  ${escapeHTML(item.notes)}
+                </div>
               ` : ''}
-            </div>
-
-            <!-- Название -->
-            <h2 class="text-base font-bold text-white leading-snug">${escapeHTML(item.title)}</h2>
-
-            <!-- Блок прогресса и кнопка +1 -->
-            <div class="mt-2.5 flex items-center justify-between gap-2 bg-[#0d0f14] border border-[#252b38] rounded-xl px-3 py-2">
-              <div class="min-w-0">
-                <span class="text-[10px] uppercase tracking-wider text-slate-500 block">Прогресс</span>
-                <span class="text-xs font-medium text-slate-200 truncate block">
-                  ${item.progress ? escapeHTML(item.progress) : 'Не указан'}
-                </span>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${canIncrement ? `
-                  <button type="button" data-action="increment" data-id="${escapeHTML(item.id)}"
-                    title="Увеличить счётчик на +1"
-                    class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-indigo-300 text-xs font-bold transition active:scale-90">
-                    +1
-                  </button>
-                ` : ''}
-
-                <button type="button" data-action="edit" data-id="${escapeHTML(item.id)}"
-                  aria-label="Редактировать"
-                  class="p-1.5 rounded-lg bg-[#161a23] hover:bg-[#1e2330] border border-[#252b38] text-slate-300 hover:text-white transition active:scale-90">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Заметка / Бэклог -->
-            ${item.notes ? `
-              <div class="mt-2.5 pl-3 border-l-2 border-indigo-500/60 text-xs text-slate-300 leading-relaxed whitespace-pre-line">
-                ${escapeHTML(item.notes)}
-              </div>
-            ` : ''}
-          </article>
-        `;
-      }).join('');
+            </article>
+          `;
+        })
+        .join('');
     }
 
     /**
-     * 6. ЛОГИКА МОДАЛЬНОГО ОКНА ДОБАВЛЕНИЯ / РЕДАКТИРОВАНИЯ
+     * 7. МОДАЛЬНОЕ ОКНО РЕДАКТОРА
      */
-    function syncEditorSelectors() {
+    function syncEditorControls() {
       // Категории
       document.querySelectorAll('.cat-option').forEach(btn => {
-        const isSelected = btn.dataset.cat === state.formCategory;
+        const cat = btn.dataset.cat;
+        const isSelected = cat === state.formCategory;
+        let activeStyle = 'bg-violet-600/25 border-violet-500 text-white';
+        if (cat === 'game') activeStyle = 'bg-[#10b981]/20 border-[#10b981] text-white';
+        if (cat === 'series') activeStyle = 'bg-[#8b5cf6]/20 border-[#8b5cf6] text-white';
+        if (cat === 'anime') activeStyle = 'bg-[#f43f5e]/20 border-[#f43f5e] text-white';
+
         btn.className = `cat-option py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
-          isSelected
-            ? 'bg-indigo-600/25 border-indigo-500 text-white'
-            : 'bg-[#0d0f14] border-[#252b38] text-slate-400 hover:text-slate-200'
+          isSelected ? activeStyle : 'bg-[#0f1115] border-[#2a2f3d] text-slate-400 hover:text-slate-200'
         }`;
       });
 
@@ -778,31 +1076,38 @@
         const isSelected = btn.dataset.status === state.formStatus;
         btn.className = `status-option py-2 px-3 rounded-xl border text-xs font-medium text-left transition ${
           isSelected
-            ? 'bg-indigo-600/25 border-indigo-500 text-white'
-            : 'bg-[#0d0f14] border-[#252b38] text-slate-400 hover:text-slate-200'
+            ? 'bg-violet-600/25 border-violet-500 text-white'
+            : 'bg-[#0f1115] border-[#2a2f3d] text-slate-400 hover:text-slate-200'
         }`;
       });
 
-      // Рейтинг 1..10
+      // Оценка 1..10
       const ratingContainer = document.getElementById('rating-selector');
-      ratingContainer.innerHTML = Array.from({ length: 10 }, (_, idx) => {
-        const val = idx + 1;
-        const isSelected = state.formRating === val;
+      ratingContainer.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const num = i + 1;
+        const isSelected = state.formRating === num;
         return `
-          <button type="button" data-rate="${val}"
+          <button type="button" data-rate="${num}"
             class="py-2 rounded-lg border text-xs font-bold transition ${
               isSelected
                 ? 'bg-amber-400 text-slate-950 border-amber-300'
-                : 'bg-[#0d0f14] border-[#252b38] text-slate-400 hover:text-white'
+                : 'bg-[#0f1115] border-[#2a2f3d] text-slate-400 hover:text-white'
             }">
-            ${val}
+            ${num}
           </button>
         `;
       }).join('');
+
+      renderSelectedCoverPreview();
     }
 
     function openEditor(item = null) {
       state.pendingDeleteId = null;
+      state.coverSearchResults = [];
+      state.coverSearchToken++;
+      document.getElementById('cover-search-spinner').classList.add('hidden');
+      document.getElementById('manual-cover-container').classList.add('hidden');
+
       const deleteBtn = document.getElementById('btn-delete-item');
       deleteBtn.textContent = 'Удалить';
 
@@ -811,26 +1116,39 @@
         document.getElementById('field-id').value = item.id;
         document.getElementById('field-title').value = item.title || '';
         document.getElementById('field-progress').value = item.progress || '';
-        document.getElementById('field-tag').value = item.tag || '';
         document.getElementById('field-notes').value = item.notes || '';
+        document.getElementById('field-cover-url').value = item.coverUrl || '';
         state.formCategory = item.category || 'game';
         state.formStatus = item.status || 'in_progress';
-        state.formRating = item.rating || null;
+        state.formRating = typeof item.rating === 'number' ? item.rating : null;
+        state.formCoverUrl = item.coverUrl || '';
+        state.formCoverFallbacks = Array.isArray(item.coverFallbacks) ? [...item.coverFallbacks] : [];
         deleteBtn.classList.remove('hidden');
+
+        if (item.title && item.title.trim().length >= 2) {
+          performCoverSearch(item.title);
+        } else {
+          document.getElementById('cover-results-strip').innerHTML =
+            `<div class="text-xs text-slate-500 py-6 px-2">Введи название тайтла выше или нажми «Найти»</div>`;
+        }
       } else {
         document.getElementById('editor-title').textContent = 'Новая запись';
         document.getElementById('field-id').value = '';
         document.getElementById('field-title').value = '';
         document.getElementById('field-progress').value = '';
-        document.getElementById('field-tag').value = '';
         document.getElementById('field-notes').value = '';
+        document.getElementById('field-cover-url').value = '';
         state.formCategory = state.activeCategory !== 'all' ? state.activeCategory : 'game';
         state.formStatus = state.activeStatus !== 'all' ? state.activeStatus : 'in_progress';
         state.formRating = null;
+        state.formCoverUrl = '';
+        state.formCoverFallbacks = [];
         deleteBtn.classList.add('hidden');
+        document.getElementById('cover-results-strip').innerHTML =
+          `<div class="text-xs text-slate-500 py-6 px-2">Введи название тайтла выше — обложки подберутся автоматически</div>`;
       }
 
-      syncEditorSelectors();
+      syncEditorControls();
       document.getElementById('modal-editor').classList.remove('hidden');
       setTimeout(() => document.getElementById('field-title').focus(), 80);
     }
@@ -840,35 +1158,26 @@
     }
 
     /**
-     * 7. ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ
+     * 8. ПРИВЯЗКА ВСЕХ СОБЫТИЙ
      */
     function bindEvents() {
-      // Переключение вкладок категорий
-      document.getElementById('category-tabs').addEventListener('click', (e) => {
+      // Вкладки категорий
+      document.getElementById('category-tabs').addEventListener('click', e => {
         const btn = e.target.closest('[data-tab-cat]');
         if (!btn) return;
         state.activeCategory = btn.dataset.tabCat;
         renderAll();
       });
 
-      // Переключение чипов статусов
-      document.getElementById('status-chips').addEventListener('click', (e) => {
+      // Фильтры статусов
+      document.getElementById('status-chips').addEventListener('click', e => {
         const btn = e.target.closest('[data-chip-status]');
         if (!btn) return;
         state.activeStatus = btn.dataset.chipStatus;
         renderAll();
       });
 
-      // Клик по верхним счётчикам статистики для быстрой фильтрации
-      document.querySelectorAll('[data-quick-status]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetStatus = btn.dataset.quickStatus;
-          state.activeStatus = state.activeStatus === targetStatus ? 'all' : targetStatus;
-          renderAll();
-        });
-      });
-
-      // Поиск
+      // Панель поиска и сортировки
       const searchContainer = document.getElementById('search-bar-container');
       const searchInput = document.getElementById('search-input');
       const clearSearchBtn = document.getElementById('btn-clear-search');
@@ -880,7 +1189,7 @@
         }
       });
 
-      searchInput.addEventListener('input', (e) => {
+      searchInput.addEventListener('input', e => {
         state.searchQuery = e.target.value;
         clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
         renderMediaList();
@@ -893,99 +1202,158 @@
         renderMediaList();
       });
 
-      // Делегирование кликов по карточкам (+1 и редактирование)
-      document.getElementById('media-list').addEventListener('click', (e) => {
-        const actionBtn = e.target.closest('[data-action]');
-        if (!actionBtn) return;
+      document.getElementById('sort-select').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderMediaList();
+      });
 
-        const id = actionBtn.dataset.id;
-        const action = actionBtn.dataset.action;
-        const item = state.items.find(i => i.id === id);
+      // Действия на карточках (+1 и редактирование)
+      document.getElementById('media-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+
+        const item = state.items.find(i => i.id === btn.dataset.id);
         if (!item) return;
 
-        if (action === 'increment') {
-          const updated = incrementProgressText(item.progress);
-          if (updated) {
-            item.progress = updated;
+        if (btn.dataset.action === 'increment') {
+          const nextText = incrementProgressText(item.progress);
+          if (nextText) {
+            item.progress = nextText;
             item.updatedAt = Date.now();
             saveItems();
             renderAll();
-            showToast(`Прогресс обновлён: ${updated}`);
+            showToast(`Прогресс: ${nextText}`);
           }
-        } else if (action === 'edit') {
+        } else if (btn.dataset.action === 'edit') {
           openEditor(item);
         }
       });
 
-      // Кнопка FAB "+ Добавить"
+      // Кнопка FAB «Добавить» и закрытие окна
       document.getElementById('btn-fab-add').addEventListener('click', () => openEditor(null));
       document.getElementById('btn-close-editor').addEventListener('click', closeEditor);
-
-      // Закрытие редактора по клику на фон
-      document.getElementById('modal-editor').addEventListener('click', (e) => {
+      document.getElementById('modal-editor').addEventListener('click', e => {
         if (e.target.id === 'modal-editor') closeEditor();
       });
 
-      // Выбор категории, статуса, рейтинга и чипов тегов в форме
-      document.getElementById('category-selector').addEventListener('click', (e) => {
+      // Автопоиск обложек при вводе названия (задержка 550 мс)
+      let debounceTimer = null;
+      const titleInput = document.getElementById('field-title');
+
+      titleInput.addEventListener('input', e => {
+        clearTimeout(debounceTimer);
+        const val = e.target.value;
+        debounceTimer = setTimeout(() => {
+          performCoverSearch(val);
+        }, 550);
+      });
+
+      // Принудительный поиск обложек по кнопке «Найти»
+      document.getElementById('btn-search-covers').addEventListener('click', () => {
+        clearTimeout(debounceTimer);
+        performCoverSearch(titleInput.value);
+      });
+
+      // Выбор обложки из горизонтальной ленты
+      document.getElementById('cover-results-strip').addEventListener('click', e => {
+        const pickBtn = e.target.closest('[data-pick-cover]');
+        if (!pickBtn) return;
+        const idx = parseInt(pickBtn.dataset.pickCover, 10);
+        const chosen = state.coverSearchResults[idx];
+        if (!chosen) return;
+
+        state.formCoverUrl = chosen.url;
+        state.formCoverFallbacks = [...(chosen.fallbacks || [])];
+        document.getElementById('field-cover-url').value = chosen.url;
+        renderSelectedCoverPreview();
+        renderCoverStrip();
+      });
+
+      // Ручной ввод URL обложки
+      document.getElementById('btn-toggle-manual-url').addEventListener('click', () => {
+        const box = document.getElementById('manual-cover-container');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden')) {
+          document.getElementById('field-cover-url').focus();
+        }
+      });
+
+      document.getElementById('field-cover-url').addEventListener('input', e => {
+        state.formCoverUrl = e.target.value.trim();
+        state.formCoverFallbacks = [];
+        renderSelectedCoverPreview();
+        renderCoverStrip();
+      });
+
+      // Кнопка «Убрать обложку»
+      document.getElementById('btn-remove-cover').addEventListener('click', () => {
+        state.formCoverUrl = '';
+        state.formCoverFallbacks = [];
+        document.getElementById('field-cover-url').value = '';
+        renderSelectedCoverPreview();
+        renderCoverStrip();
+      });
+
+      // Смена категории в редакторе (перезапускает поиск обложек под новую категорию)
+      document.getElementById('category-selector').addEventListener('click', e => {
         const btn = e.target.closest('[data-cat]');
         if (!btn) return;
         state.formCategory = btn.dataset.cat;
-        syncEditorSelectors();
+        syncEditorControls();
+        if (titleInput.value.trim().length >= 2) {
+          clearTimeout(debounceTimer);
+          performCoverSearch(titleInput.value);
+        }
       });
 
-      document.getElementById('status-selector').addEventListener('click', (e) => {
+      // Смена статуса и оценки в редакторе
+      document.getElementById('status-selector').addEventListener('click', e => {
         const btn = e.target.closest('[data-status]');
         if (!btn) return;
         state.formStatus = btn.dataset.status;
-        syncEditorSelectors();
+        syncEditorControls();
       });
 
-      document.getElementById('rating-selector').addEventListener('click', (e) => {
+      document.getElementById('rating-selector').addEventListener('click', e => {
         const btn = e.target.closest('[data-rate]');
         if (!btn) return;
         const val = parseInt(btn.dataset.rate, 10);
         state.formRating = state.formRating === val ? null : val;
-        syncEditorSelectors();
+        syncEditorControls();
       });
 
       document.getElementById('btn-clear-rating').addEventListener('click', () => {
         state.formRating = null;
-        syncEditorSelectors();
+        syncEditorControls();
       });
 
-      document.querySelectorAll('.tag-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          document.getElementById('field-tag').value = chip.textContent.trim();
-        });
-      });
-
-      // Сохранение формы
-      document.getElementById('media-form').addEventListener('submit', (e) => {
+      // Сохранение записи
+      document.getElementById('media-form').addEventListener('submit', e => {
         e.preventDefault();
         const id = document.getElementById('field-id').value;
-        const title = document.getElementById('field-title').value.trim();
+        const title = titleInput.value.trim();
         if (!title) return;
 
-        const payload = {
-          id: id || ('item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
+        const entry = {
+          id: id || `ml-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
           title,
           category: state.formCategory,
           status: state.formStatus,
           progress: document.getElementById('field-progress').value.trim(),
-          tag: document.getElementById('field-tag').value.trim(),
           rating: state.formRating,
+          coverUrl: state.formCoverUrl,
+          coverFallbacks: state.formCoverFallbacks,
           notes: document.getElementById('field-notes').value.trim(),
           updatedAt: Date.now()
         };
 
         if (id) {
           const idx = state.items.findIndex(i => i.id === id);
-          if (idx !== -1) state.items[idx] = payload;
+          if (idx !== -1) state.items[idx] = entry;
           showToast('Запись обновлена');
         } else {
-          state.items.unshift(payload);
-          showToast('Добавлено в трекер');
+          state.items.unshift(entry);
+          showToast('Добавлено в MediaLog');
         }
 
         saveItems();
@@ -994,7 +1362,7 @@
       });
 
       // Двухшаговое удаление без системного confirm()
-      document.getElementById('btn-delete-item').addEventListener('click', (e) => {
+      document.getElementById('btn-delete-item').addEventListener('click', e => {
         const id = document.getElementById('field-id').value;
         if (!id) return;
 
@@ -1011,75 +1379,72 @@
         showToast('Запись удалена');
       });
 
-      // Модалки инструкции Android и Бэкапа
-      document.getElementById('btn-install-guide').addEventListener('click', () => {
-        document.getElementById('modal-install').classList.remove('hidden');
-      });
-
+      // Модалки JSON-бэкапа и инструкции Android
       document.getElementById('btn-backup-menu').addEventListener('click', () => {
         document.getElementById('modal-backup').classList.remove('hidden');
       });
 
+      document.getElementById('btn-install-guide').addEventListener('click', () => {
+        document.getElementById('modal-install').classList.remove('hidden');
+      });
+
       document.querySelectorAll('.close-aux-modal').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.getElementById('modal-install').classList.add('hidden');
           document.getElementById('modal-backup').classList.add('hidden');
+          document.getElementById('modal-install').classList.add('hidden');
         });
       });
 
-      ['modal-install', 'modal-backup'].forEach(modalId => {
-        document.getElementById(modalId).addEventListener('click', (e) => {
-          if (e.target.id === modalId) {
-            e.target.classList.add('hidden');
-          }
+      ['modal-backup', 'modal-install'].forEach(modalId => {
+        document.getElementById(modalId).addEventListener('click', e => {
+          if (e.target.id === modalId) e.target.classList.add('hidden');
         });
       });
 
-      // Экспорт в JSON
+      // Экспорт JSON
       document.getElementById('btn-export-json').addEventListener('click', () => {
         try {
-          const dataStr = JSON.stringify(state.items, null, 2);
-          const blob = new Blob([dataStr], { type: 'application/json' });
+          const jsonStr = JSON.stringify(state.items, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          const dateStamp = new Date().toISOString().slice(0, 10);
           a.href = url;
-          a.download = `medialog-backup-${dateStamp}.json`;
+          a.download = `medialog-backup-${new Date().toISOString().slice(0, 10)}.json`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          showToast('Файл резервной копии скачан');
+          showToast('Резервная копия JSON скачана');
         } catch (err) {
-          showToast('Ошибка при экспорте файла');
+          showToast('Ошибка при экспорте JSON');
         }
       });
 
-      // Импорт из JSON
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
+      // Импорт JSON
+      document.getElementById('input-import-json').addEventListener('change', e => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
 
         const reader = new FileReader();
-        reader.onload = (event) => {
+        reader.onload = ev => {
           try {
-            const parsed = JSON.parse(event.target.result);
-            if (!Array.isArray(parsed)) throw new Error('Неверный формат');
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed)) throw new Error('Неверный формат массива');
             state.items = parsed;
             saveItems();
             renderAll();
             document.getElementById('modal-backup').classList.add('hidden');
-            showToast(`Загружено записей: ${parsed.length}`);
+            showToast(`Восстановлено записей: ${parsed.length}`);
           } catch (err) {
-            showToast('Ошибка: файл повреждён или имеет неверный формат');
+            showToast('Ошибка: некорректный JSON-файл');
           }
           e.target.value = '';
         };
         reader.readAsText(file);
       });
 
-      // Перехват системного события установки PWA в Chrome
-      window.addEventListener('beforeinstallprompt', (e) => {
+      // Системное приглашение установки PWA на Android
+      window.addEventListener('beforeinstallprompt', e => {
         e.preventDefault();
         state.deferredInstallPrompt = e;
         document.getElementById('btn-native-install').classList.remove('hidden');
@@ -1095,7 +1460,7 @@
       });
     }
 
-    // Запуск приложения
+    // Старт приложения
     window.addEventListener('DOMContentLoaded', () => {
       loadItems();
       bindEvents();
@@ -1104,3 +1469,4 @@
   </script>
 </body>
 </html>
+```
